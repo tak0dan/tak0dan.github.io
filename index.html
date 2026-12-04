@@ -83,6 +83,39 @@
     .sunshine-section .card .out { color: var(--sun-amber); }
     .sunshine-section .card.featured { border-color: var(--sun-amber); background: radial-gradient(600px 200px at 100% 0, #ffb12e20, transparent 68%), linear-gradient(145deg, #21172d, #100b1b); }
     .sunshine-section .card.featured:hover { border-color: #ffd25c; }
+    .sunshine-section .sunshine-banner {
+      position: relative; isolation: isolate; grid-column: 1 / -1; min-height: 370px; display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(340px, 1.1fr); align-items: center; gap: clamp(24px, 5vw, 64px);
+      overflow: hidden; padding: clamp(25px, 5vw, 58px); border-color: #80512a; border-radius: 18px;
+      background: radial-gradient(ellipse at 77% 48%, #ff8a3a22, transparent 42%), radial-gradient(ellipse at 15% 100%, #d9531e18, transparent 42%), linear-gradient(118deg, #0e0a1a 4%, #1b1020 53%, #21120e);
+      box-shadow: inset 0 0 0 1px #ffb12e12, 0 16px 55px #0006;
+    }
+    .sunshine-banner::before { content: ""; position: absolute; z-index: -1; width: 430px; aspect-ratio: 1; right: 3%; top: -54%; border: 1px solid #ffb12e35; border-radius: 50%; box-shadow: 0 0 0 34px #ffb12e08, 0 0 0 70px #ffb12e06; }
+    .sunshine-banner:hover { border-color: #ffb12e; background: radial-gradient(ellipse at 77% 48%, #ff8a3a2e, transparent 42%), radial-gradient(ellipse at 15% 100%, #d9531e22, transparent 42%), linear-gradient(118deg, #0e0a1a 4%, #1b1020 53%, #21120e) !important; }
+    .sunshine-banner .banner-copy { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+    .sunshine-banner .banner-kicker { color: var(--sun-amber); font: 600 .72rem var(--mono); letter-spacing: .15em; text-transform: uppercase; }
+    .sunshine-banner h3 { color: #fff2d6; font-size: clamp(2.4rem, 5vw, 4.5rem); line-height: .96; letter-spacing: -.065em; }
+    .sunshine-banner p { max-width: 39ch; flex: initial; color: #c9bba7; font-size: clamp(.94rem, 1.5vw, 1.06rem); line-height: 1.65; }
+    .sunshine-section .sunshine-banner .out { display: inline-flex; align-items: center; gap: 9px; margin-top: 6px; border: 1px solid #9c652c; border-radius: 5px; padding: 10px 14px; color: #1a1020; background: #ffb12e; font-weight: 700; }
+    .sunshine-banner:hover .out { background: #ffd25c; }
+    .sunshine-preview { position: relative; min-height: 250px; overflow: hidden; border: 1px solid #573021; border-radius: 11px; background: linear-gradient(155deg, #161026, #241217 68%, #412012); box-shadow: 0 20px 50px #0008, 0 0 40px #ff8a3a14; transform: perspective(1000px) rotateY(-5deg) rotateX(2deg); }
+    .sunshine-preview::before { content: ""; position: absolute; width: 170px; aspect-ratio: 1; right: 15%; top: 16%; border-radius: 50%; background: radial-gradient(circle at 42% 38%, #fff2b8 0 4%, #ffd25c 5% 18%, #ffb12e 19% 46%, #ff8a3a55 47% 60%, transparent 61%); filter: drop-shadow(0 0 25px #ff8a3a55); }
+    .sunshine-preview::after { content: ""; position: absolute; inset: auto -10% -38% -10%; height: 63%; transform: rotate(-7deg); background: repeating-linear-gradient(0deg, transparent 0 20px, #ffb12e22 21px 22px), repeating-linear-gradient(90deg, transparent 0 34px, #ffb12e1c 35px 36px); mask-image: linear-gradient(transparent, #000 45%); }
+    .preview-topbar { position: relative; z-index: 1; display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px; border-bottom: 1px solid #3d2f5a; background: #0e0a1ae8; color: #8f8374; font: .58rem var(--mono); }
+    .preview-topbar i { width: 6px; height: 6px; border-radius: 50%; background: #ff8a3a; box-shadow: 10px 0 #ffb12e, 20px 0 #8fd16a; margin-right: 19px; }
+    .preview-topbar span { margin-left: auto; color: #ffb12e; }
+    .preview-dock { position: absolute; z-index: 1; left: 12px; top: 48px; bottom: 14px; width: 39px; display: flex; flex-direction: column; align-items: center; gap: 13px; padding: 10px 0; border: 1px solid #3d2f5a; border-radius: 7px; background: #0e0a1ae8; }
+    .preview-dock b { width: 17px; height: 17px; border-radius: 5px; background: #ffb12e; box-shadow: inset 0 0 0 4px #21172d; }
+    .preview-dock b:nth-child(2) { background: #ff8a3a; }
+    .preview-dock b:nth-child(3) { background: #8fd16a; }
+    .preview-dock b:nth-child(4) { background: #ffd25c; }
+    .preview-panel { position: absolute; z-index: 1; left: 65px; right: 15px; top: 57px; display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .preview-panel span { min-height: 49px; display: flex; align-items: flex-end; padding: 7px; border: 1px solid #6d4328; border-radius: 6px; background: linear-gradient(145deg, #24172aee, #170f18ed); color: #e8d8c0; font: .56rem var(--mono); }
+    .preview-panel span:first-child { grid-column: 1 / -1; min-height: 74px; color: #ffcf70; background: linear-gradient(100deg, #3b1e20ee, #281426ee 60%, #50301bee); }
+    @media (max-width: 760px) {
+      .sunshine-section .sunshine-banner { min-height: 0; grid-template-columns: 1fr; padding: 27px; }
+      .sunshine-preview { min-height: 220px; transform: none; }
+    }
     .about { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .stat-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 13px; padding: 10px; background: #111815; }
@@ -147,7 +180,10 @@
       <div class="section-head"><h2>Sunshine OS <span style="color:var(--sun-muted);font-weight:400">(in progress)</span></h2><span class="num">SYSTEMS PROJECT</span></div>
       <p class="section-note">An Arch-based distro with a Hyprland desktop that takes its colors from the wallpaper. Still a work in progress.</p>
       <div class="sunshine-grid">
-        <a class="card featured" href="https://github.com/tak0dan/SunshineOS"><span class="kind">The distro</span><h3>SunshineOS</h3><p>Archiso, Calamares installer, Plasma live session and Hyprland desktop.</p><span class="out">GitHub ↗</span></a>
+        <a class="card featured sunshine-banner" href="https://github.com/tak0dan/SunshineOS">
+          <span class="banner-copy"><span class="banner-kicker">The distro · Arch + Hyprland</span><h3>SunshineOS</h3><p>A warm, light-driven Linux desktop with a Plasma live session, Calamares installer and a Hyprland environment shaped by your wallpaper.</p><span class="out">Explore SunshineOS <span aria-hidden="true">↗</span></span></span>
+          <span class="sunshine-preview" aria-hidden="true"><span class="preview-topbar"><i></i>sunshine · workspace <span>◉  24°</span></span><span class="preview-dock"><b></b><b></b><b></b><b></b></span><span class="preview-panel"><span>GOOD EVENING<br>MAKE YOUR DESKTOP YOURS</span><span>Applications</span><span>Workspaces</span><span>Wallpapers</span><span>System settings</span></span></span>
+        </a>
         <a class="card" href="https://tak0dan.github.io/sunshine-store/"><span class="kind">App store</span><h3>Sunshine Store</h3><p>Search pacman, AUR, Flatpak, AppImage, Snap, Windows sources and language package managers together.</p><span class="out">Live site ↗</span></a>
         <a class="card" href="https://github.com/tak0dan/sunshineos-repo"><span class="kind">Packages</span><h3>SunshineOS repository</h3><p>Pacman repository and Arch-to-Sunshine conversion tools.</p><span class="out">GitHub ↗</span></a>
         <a class="card" href="https://github.com/tak0dan/sunshineos-assets"><span class="kind">Desktop visuals</span><h3>Themes &amp; assets</h3><p>SunshineOS themes, widgets and visual configuration.</p><span class="out">GitHub ↗</span></a>
