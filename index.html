@@ -43,6 +43,8 @@
     .eyebrow, .kicker { margin: 0 0 12px; color: var(--green); font: 600 .75rem var(--mono); letter-spacing: .12em; text-transform: uppercase; }
     h1 { margin: 0; font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1.03; letter-spacing: -.06em; }
     h1 .hi { color: var(--green); }
+    .profile-heading { display: flex; align-items: center; gap: clamp(14px, 2.5vw, 25px); }
+    .github-avatar { width: clamp(68px, 10vw, 100px); aspect-ratio: 1; flex: 0 0 auto; border: 2px solid #efc875; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 6px #efc87512, 0 8px 26px #0007; }
     .lead { max-width: 700px; margin: 20px 0 0; color: var(--muted); font-size: clamp(1.02rem, 2.2vw, 1.22rem); }
     .lead strong { color: var(--text); font-weight: 600; }
     .profile-card { border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(145deg, #17231d, #101613); padding: 19px; }
@@ -163,8 +165,8 @@
   <main class="wrap" id="top">
     <header class="hero" id="profile">
       <div>
-        <p class="eyebrow">Curriculum vitae · Software &amp; systems</p>
-        <h1>tak<span class="hi">0</span>dan</h1>
+        <p class="eyebrow">Portfolio · Open source · Web</p>
+        <div class="profile-heading"><img class="github-avatar" src="https://github.com/tak0dan.png?size=200" alt="tak0dan's GitHub profile picture"><h1>tak<span class="hi">0</span>dan</h1></div>
         <p class="lead">Linux-focused developer building <strong>package tooling, desktop environments, and automation</strong>, alongside practical web projects.</p>
         <div class="chips" aria-label="Professional focus"><span class="chip">Linux systems</span><span class="chip">Package management</span><span class="chip">Automation</span><span class="chip">Web development</span></div>
       </div>
