@@ -4,74 +4,75 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1e1e2e">
   <title>tak0dan · CV &amp; Web Portfolio</title>
   <meta name="description" content="CV and portfolio of tak0dan: Linux systems, package tooling, automation, and web projects.">
   <link rel="icon" type="image/png" href="/favicon.png">
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0c1110;
-      --panel: #121a17;
-      --panel-2: #17211d;
-      --line: #27382f;
-      --text: #e8eee9;
-      --muted: #a4b2a9;
-      --green: #8bd5a5;
-      --green-dim: #345742;
-      --gold: #efc875;
+      --bg: #1e1e2e;
+      --panel: #181825;
+      --panel-2: #313244;
+      --line: #45475a;
+      --text: #cdd6f4;
+      --muted: #a6adc8;
+      --accent: #cba6f7;
+      --accent-dim: #5e4d7b;
+      --gold: #f9e2af;
       --mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, monospace;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; background: var(--bg); }
     body {
       margin: 0; color: var(--text); background:
-        radial-gradient(900px 500px at 85% -15%, #31544035, transparent 70%),
-        radial-gradient(700px 400px at -15% 30%, #687b3a12, transparent 70%), var(--bg);
+        radial-gradient(900px 500px at 85% -15%, #cba6f71f, transparent 70%),
+        radial-gradient(700px 400px at -15% 30%, #89b4fa12, transparent 70%), var(--bg);
       font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; }
     .wrap { width: min(1120px, calc(100% - 36px)); margin-inline: auto; }
-    .top { border-bottom: 1px solid var(--line); background: #0c1110e8; }
+    .top { border-bottom: 1px solid var(--line); background: #181825e8; }
     .top .wrap { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { display: flex; align-items: center; gap: 11px; color: var(--green); font: 700 .96rem var(--mono); text-decoration: none; }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--accent); font: 700 .96rem var(--mono); text-decoration: none; }
     .brand img { width: 30px; height: 30px; border-radius: 9px; }
     nav { display: flex; flex-wrap: wrap; gap: 7px 19px; }
     nav a, .text-link { color: var(--muted); font-size: .88rem; text-decoration: none; }
-    nav a:hover, .text-link:hover { color: var(--green); }
+    nav a:hover, .text-link:hover { color: var(--accent); }
     .hero { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 28px; align-items: end; padding: 78px 0 56px; }
-    .eyebrow, .kicker { margin: 0 0 12px; color: var(--green); font: 600 .75rem var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow, .kicker { margin: 0 0 12px; color: var(--accent); font: 600 .75rem var(--mono); letter-spacing: .12em; text-transform: uppercase; }
     h1 { margin: 0; font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1.03; letter-spacing: -.06em; }
-    h1 .hi { color: var(--green); }
+    h1 .hi { color: var(--accent); }
     .profile-heading { display: flex; align-items: center; gap: clamp(14px, 2.5vw, 25px); }
-    .github-avatar { width: clamp(68px, 10vw, 100px); aspect-ratio: 1; flex: 0 0 auto; border: 2px solid #efc875; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 6px #efc87512, 0 8px 26px #0007; }
+    .github-avatar { width: clamp(68px, 10vw, 100px); aspect-ratio: 1; flex: 0 0 auto; border: 2px solid var(--accent); border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 6px #cba6f712, 0 8px 26px #0007; }
     .lead { max-width: 700px; margin: 20px 0 0; color: var(--muted); font-size: clamp(1.02rem, 2.2vw, 1.22rem); }
     .lead strong { color: var(--text); font-weight: 600; }
-    .profile-card { border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(145deg, #17231d, #101613); padding: 19px; }
-    .profile-card .status { display: inline-flex; align-items: center; gap: 8px; color: var(--green); font: 600 .76rem var(--mono); }
-    .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 14px #8bd5a580; }
+    .profile-card { border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(145deg, #242438, #181825); padding: 19px; }
+    .profile-card .status { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font: 600 .76rem var(--mono); }
+    .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px #cba6f780; }
     .profile-card p { margin: 12px 0 0; color: var(--muted); font-size: .88rem; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 21px; }
-    .chip { border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; color: #c1cdc4; font: 500 .75rem var(--mono); }
+    .chip { border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; color: #bac2de; font: 500 .75rem var(--mono); }
     .section { padding: 34px 0 12px; scroll-margin-top: 78px; }
     .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); margin-bottom: 18px; padding-bottom: 11px; }
     h2 { margin: 0; font-size: 1.35rem; letter-spacing: -.025em; }
-    .num { color: #718179; font: .78rem var(--mono); }
+    .num { color: #7f849c; font: .78rem var(--mono); }
     .section-note { margin: -5px 0 18px; color: var(--muted); font-size: .92rem; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr)); gap: 12px; }
     .card {
       min-height: 165px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
       padding: 17px; border: 1px solid var(--line); border-radius: 13px;
-      background: linear-gradient(145deg, #15201b, #111714 76%);
+      background: linear-gradient(145deg, #242438, #181825 76%);
       text-decoration: none; transition: border-color .16s ease, background .16s ease, transform .16s ease;
     }
-    .card:hover { border-color: var(--green-dim); background: linear-gradient(145deg, #1a2a21, #121a16 76%); transform: translateY(-2px); }
-    .card:focus-visible, nav a:focus-visible, .text-link:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    .card:hover { border-color: var(--accent-dim); background: linear-gradient(145deg, #313244, #1e1e2e 76%); transform: translateY(-2px); }
+    .card:focus-visible, nav a:focus-visible, .text-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     .card h3 { margin: 0; font-size: 1rem; line-height: 1.35; }
     .card p { flex: 1; margin: 0; color: var(--muted); font-size: .87rem; line-height: 1.52; }
     .card .kind { color: var(--gold); font: 600 .68rem var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-    .card .out { color: var(--green); font: .75rem var(--mono); }
-    .card.featured { min-height: 205px; border-color: #3a6046; background: radial-gradient(600px 200px at 100% 0, #8bd5a51b, transparent 68%), #121a17; }
+    .card .out { color: var(--accent); font: .75rem var(--mono); }
+    .card.featured { min-height: 205px; border-color: var(--accent-dim); background: radial-gradient(600px 200px at 100% 0, #cba6f719, transparent 68%), #181825; }
     .card.featured h3 { font-size: 1.2rem; }
     .sunshine-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 12px; }
     .sunshine-grid .card { min-height: 185px; }
@@ -120,10 +121,10 @@
     }
     .about { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .stat-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 13px; padding: 10px; background: #111815; }
+    .stat-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 13px; padding: 10px; background: #181825; }
     .stat-card.wide { grid-column: 1 / -1; }
     .stat-card img { display: block; width: 100%; height: auto; }
-    .note-card { border: 1px solid var(--line); border-radius: 13px; padding: 19px; background: #111815; }
+    .note-card { border: 1px solid var(--line); border-radius: 13px; padding: 19px; background: #181825; }
     .note-card h3 { margin: 0 0 8px; font-size: 1rem; }
     .note-card p { margin: 0; color: var(--muted); font-size: .9rem; }
     .list { margin: 0; padding-left: 1.2rem; color: var(--muted); }
@@ -131,9 +132,9 @@
     .contact { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 15px; padding: 21px; background: var(--panel); }
     .contact p { margin: 5px 0 0; color: var(--muted); font-size: .9rem; }
     .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
-    .button { display: inline-block; border: 1px solid #45664e; border-radius: 9px; padding: 8px 12px; color: var(--green); font: 600 .8rem var(--mono); text-decoration: none; }
-    .button:hover { background: #8bd5a510; }
-    footer { border-top: 1px solid var(--line); margin-top: 58px; padding: 24px 0 38px; color: #718179; font-size: .8rem; }
+    .button { display: inline-block; border: 1px solid var(--accent-dim); border-radius: 9px; padding: 8px 12px; color: var(--accent); font: 600 .8rem var(--mono); text-decoration: none; }
+    .button:hover { background: #cba6f710; }
+    footer { border-top: 1px solid var(--line); margin-top: 58px; padding: 24px 0 38px; color: #7f849c; font-size: .8rem; }
     footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     @media (max-width: 760px) {
       .hero { grid-template-columns: 1fr; padding: 55px 0 36px; }
@@ -192,7 +193,6 @@
         <a class="card" href="https://github.com/tak0dan/Sunshine_Hyprland_Dots"><span class="kind">Hyprland</span><h3>Sunshine Hyprland Dots</h3><p>Desktop configuration and customizations.</p><span class="out">GitHub ↗</span></a>
         <a class="card" href="https://github.com/tak0dan/Sunshine_end4_Dots"><span class="kind">Hyprland</span><h3>Sunshine end-4 Dots</h3><p>An end-4 based Sunshine desktop setup.</p><span class="out">GitHub ↗</span></a>
         <a class="card" href="https://github.com/tak0dan/Sunshine_Hyprland_Wallpapers"><span class="kind">Artwork</span><h3>Wallpapers</h3><p>Wallpapers made for the Sunshine desktop.</p><span class="out">GitHub ↗</span></a>
-        <a class="card" href="https://tak0dan.github.io/sunshineos-site/"><span class="kind">Website</span><h3>Sunshine OS site</h3><p>A project overview for the in-progress Sunshine OS desktop and distro.</p><span class="out">Live site ↗</span></a>
       </div>
     </section>
 
@@ -223,9 +223,9 @@
       <div class="section-head"><h2>GitHub activity</h2><span class="num">LIVE PROFILE WIDGETS</span></div>
       <p class="section-note">Live stats from my public GitHub profile. These cards are served by the same widgets used in my profile README.</p>
       <div class="stats-grid">
-        <a class="stat-card" href="https://github.com/tak0dan" aria-label="GitHub statistics"><img loading="lazy" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=tak0dan&amp;theme=tokyonight" alt="GitHub statistics for tak0dan"></a>
-        <a class="stat-card" href="https://github.com/tak0dan" aria-label="GitHub contribution streak"><img loading="lazy" src="https://github-readme-streak-stats.herokuapp.com?user=tak0dan&amp;theme=tokyonight&amp;hide_border=true&amp;date_format=j%20M%5B%20Y%5D&amp;card_width=480" alt="GitHub contribution streak for tak0dan"></a>
-        <a class="stat-card wide" href="https://github.com/tak0dan" aria-label="GitHub profile summary"><img loading="lazy" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=tak0dan&amp;theme=tokyonight" alt="Contribution and activity summary for tak0dan"></a>
+        <a class="stat-card" href="https://github.com/tak0dan" aria-label="GitHub statistics"><img loading="lazy" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=tak0dan&amp;theme=default&amp;title_color=cba6f7&amp;text_color=cdd6f4&amp;bg_color=1e1e2e&amp;border_color=45475a&amp;icon_color=f9e2af&amp;chart_color=b4befe" alt="GitHub statistics for tak0dan"></a>
+        <a class="stat-card" href="https://github.com/tak0dan" aria-label="GitHub contribution streak"><img loading="lazy" src="https://github-readme-streak-stats.herokuapp.com?user=tak0dan&amp;theme=catppuccin-mocha&amp;hide_border=true&amp;date_format=j%20M%5B%20Y%5D&amp;card_width=480" alt="GitHub contribution streak for tak0dan"></a>
+        <a class="stat-card wide" href="https://github.com/tak0dan" aria-label="GitHub profile summary"><img loading="lazy" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=tak0dan&amp;theme=default&amp;title_color=cba6f7&amp;text_color=cdd6f4&amp;bg_color=1e1e2e&amp;border_color=45475a&amp;icon_color=f9e2af&amp;chart_color=b4befe" alt="Contribution and activity summary for tak0dan"></a>
       </div>
     </section>
 
@@ -243,7 +243,6 @@
       <p class="section-note">A direct hub to live websites and interactive demos, with source repositories linked where available.</p>
       <div class="grid">
         <a class="card featured" href="https://tak0dan.github.io/sunshine-store/"><span class="kind">Desktop app · website</span><h3>Sunshine Store</h3><p>A cross-platform software store spanning Linux package sources, Windows apps, and language packages.</p><span class="out">Open site ↗</span></a>
-        <a class="card" href="https://tak0dan.github.io/sunshineos-site/"><span class="kind">Operating system · website</span><h3>Sunshine OS</h3><p>Project overview for an Arch-based desktop and distro that is still in progress.</p><span class="out">Open site ↗</span></a>
         <a class="card" href="https://tak0dan.github.io/cars-crud-php-mysql/"><span class="kind">Live demo</span><h3>Cars CRUD</h3><p>Add, search, edit and delete cars in a PHP + MySQL project with an in-browser demo.</p><span class="out">Open demo ↗</span></a>
         <a class="card" href="https://tak0dan.github.io/liqueur-calculator-/"><span class="kind">Web tool</span><h3>Taste Alchemy</h3><p>Build a liqueur recipe and calculate the result.</p><span class="out">Open tool ↗</span></a>
         <a class="card" href="https://tak0dan.github.io/pen-flowers/"><span class="kind">Canvas · animation</span><h3>Pen Flowers</h3><p>A bouquet drawn stroke by stroke, with wind and a message that types itself out.</p><span class="out">Open demo ↗</span></a>
