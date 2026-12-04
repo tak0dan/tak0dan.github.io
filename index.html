@@ -73,6 +73,16 @@
     .card.featured h3 { font-size: 1.2rem; }
     .sunshine-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 12px; }
     .sunshine-grid .card { min-height: 185px; }
+    .sunshine-section { --sun-panel: #151024; --sun-line: #3d2f5a; --sun-text: #f3e6d0; --sun-muted: #c9bba7; --sun-amber: #ffb12e; }
+    .sunshine-section .section-head { border-color: var(--sun-line); }
+    .sunshine-section h2, .sunshine-section .section-note { color: var(--sun-text); }
+    .sunshine-section .section-note { color: var(--sun-muted); }
+    .sunshine-section .num, .sunshine-section .card .kind { color: var(--sun-amber); }
+    .sunshine-section .card { border-color: var(--sun-line); background: linear-gradient(145deg, var(--sun-panel), #100b1b 80%); }
+    .sunshine-section .card:hover { border-color: var(--sun-amber); background: radial-gradient(400px 160px at 100% 0, #ffb12e18, transparent 70%), linear-gradient(145deg, #21172d, #100b1b 80%); }
+    .sunshine-section .card .out { color: var(--sun-amber); }
+    .sunshine-section .card.featured { border-color: var(--sun-amber); background: radial-gradient(600px 200px at 100% 0, #ffb12e20, transparent 68%), linear-gradient(145deg, #21172d, #100b1b); }
+    .sunshine-section .card.featured:hover { border-color: #ffd25c; }
     .about { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .stat-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 13px; padding: 10px; background: #111815; }
@@ -114,7 +124,7 @@
   <div class="top"><div class="wrap">
     <a class="brand" href="#top"><img src="/favicon.png" alt="">tak0dan / projects</a>
     <nav aria-label="Main navigation">
-      <a href="#profile">Profile</a><a href="#skills">Skills</a><a href="#work">Selected work</a><a href="#activity">GitHub activity</a><a href="#web">Web pages</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      <a href="#profile">Profile</a><a href="#sunshine">SunshineOS</a><a href="#skills">Skills</a><a href="#work">Selected work</a><a href="#activity">GitHub activity</a><a href="#web">Web pages</a><a href="#education">Education</a><a href="#contact">Contact</a>
     </nav>
   </div></div>
   <main class="wrap" id="top">
@@ -132,6 +142,22 @@
         <p><a href="https://github.com/tak0dan?tab=repositories"><img src="https://img.shields.io/badge/repos-30%2B-24292e?style=for-the-badge&amp;logo=github" alt="30 plus public repositories"></a></p>
       </aside>
     </header>
+
+    <section class="section sunshine-section" id="sunshine">
+      <div class="section-head"><h2>Sunshine OS <span style="color:var(--sun-muted);font-weight:400">(in progress)</span></h2><span class="num">SYSTEMS PROJECT</span></div>
+      <p class="section-note">An Arch-based distro with a Hyprland desktop that takes its colors from the wallpaper. Still a work in progress.</p>
+      <div class="sunshine-grid">
+        <a class="card featured" href="https://github.com/tak0dan/SunshineOS"><span class="kind">The distro</span><h3>SunshineOS</h3><p>Archiso, Calamares installer, Plasma live session and Hyprland desktop.</p><span class="out">GitHub ↗</span></a>
+        <a class="card" href="https://tak0dan.github.io/sunshine-store/"><span class="kind">App store</span><h3>Sunshine Store</h3><p>Search pacman, AUR, Flatpak, AppImage, Snap, Windows sources and language package managers together.</p><span class="out">Live site ↗</span></a>
+        <a class="card" href="https://github.com/tak0dan/sunshineos-repo"><span class="kind">Packages</span><h3>SunshineOS repository</h3><p>Pacman repository and Arch-to-Sunshine conversion tools.</p><span class="out">GitHub ↗</span></a>
+        <a class="card" href="https://github.com/tak0dan/sunshineos-assets"><span class="kind">Desktop visuals</span><h3>Themes &amp; assets</h3><p>SunshineOS themes, widgets and visual configuration.</p><span class="out">GitHub ↗</span></a>
+        <a class="card" href="https://github.com/tak0dan/Sunshine_Hyprland_Dots"><span class="kind">Hyprland</span><h3>Sunshine Hyprland Dots</h3><p>Desktop configuration and customizations.</p><span class="out">GitHub ↗</span></a>
+        <a class="card" href="https://github.com/tak0dan/Sunshine_end4_Dots"><span class="kind">Hyprland</span><h3>Sunshine end-4 Dots</h3><p>An end-4 based Sunshine desktop setup.</p><span class="out">GitHub ↗</span></a>
+        <a class="card" href="https://github.com/tak0dan/Sunshine_Hyprland_Wallpapers"><span class="kind">Artwork</span><h3>Wallpapers</h3><p>Wallpapers made for the Sunshine desktop.</p><span class="out">GitHub ↗</span></a>
+        <a class="card" href="https://tak0dan.github.io/sunshineos-site/"><span class="kind">Website</span><h3>Sunshine OS site</h3><p>A project overview for the in-progress Sunshine OS desktop and distro.</p><span class="out">Live site ↗</span></a>
+      </div>
+    </section>
+
 
     <section class="section" id="skills">
       <div class="section-head"><h2>Technical skills</h2><span class="num">SKILLS</span></div>
@@ -165,20 +191,6 @@
       </div>
     </section>
 
-    <section class="section" id="sunshine">
-      <div class="section-head"><h2>Sunshine OS <span style="color:var(--muted);font-weight:400">(in progress)</span></h2><span class="num">SYSTEMS PROJECT</span></div>
-      <p class="section-note">An Arch-based distro with a Hyprland desktop that takes its colors from the wallpaper. Still a work in progress.</p>
-      <div class="sunshine-grid">
-        <a class="card featured" href="https://github.com/tak0dan/SunshineOS"><span class="kind">The distro</span><h3>SunshineOS</h3><p>Archiso, Calamares installer, Plasma live session and Hyprland desktop.</p><span class="out">GitHub ↗</span></a>
-        <a class="card" href="https://github.com/tak0dan/sunshineos-repo"><span class="kind">Packages</span><h3>SunshineOS repository</h3><p>Pacman repository and Arch-to-Sunshine conversion tools.</p><span class="out">GitHub ↗</span></a>
-        <a class="card" href="https://github.com/tak0dan/sunshineos-assets"><span class="kind">Desktop visuals</span><h3>Themes &amp; assets</h3><p>SunshineOS themes, widgets and visual configuration.</p><span class="out">GitHub ↗</span></a>
-        <a class="card" href="https://github.com/tak0dan/Sunshine_Hyprland_Dots"><span class="kind">Hyprland</span><h3>Sunshine Hyprland Dots</h3><p>Desktop configuration and customizations.</p><span class="out">GitHub ↗</span></a>
-        <a class="card" href="https://github.com/tak0dan/Sunshine_end4_Dots"><span class="kind">Hyprland</span><h3>Sunshine end-4 Dots</h3><p>An end-4 based Sunshine desktop setup.</p><span class="out">GitHub ↗</span></a>
-        <a class="card" href="https://github.com/tak0dan/Sunshine_Hyprland_Wallpapers"><span class="kind">Artwork</span><h3>Wallpapers</h3><p>Wallpapers made for the Sunshine desktop.</p><span class="out">GitHub ↗</span></a>
-        <a class="card" href="https://tak0dan.github.io/sunshineos-site/"><span class="kind">Website</span><h3>Sunshine OS site</h3><p>A project overview for the in-progress Sunshine OS desktop and distro.</p><span class="out">Live site ↗</span></a>
-        <a class="card" href="https://tak0dan.github.io/sunshine-store/"><span class="kind">App store</span><h3>Sunshine Store</h3><p>Search pacman, AUR, Flatpak, AppImage, Snap, Windows sources and language package managers together.</p><span class="out">Live site ↗</span></a>
-      </div>
-    </section>
 
     <section class="section" id="nixos">
       <div class="section-head"><h2>NixOS configuration</h2><span class="num">SYSTEMS PROJECT</span></div>
